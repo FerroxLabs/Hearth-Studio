@@ -3,7 +3,7 @@
 const path = require('node:path')
 const fs = require('node:fs')
 const {createHash} = require('node:crypto')
-const fingerprint = '40870f41fafbf85d3878224479cd291197bf2d09'
+const fingerprint = 'c90576f59f4b171a42b8e748a7b7c89d9f8edda0'
 const trust = path.join(__dirname,'../resources/release-key.asc')
 
 async function fetchSmall(url) {

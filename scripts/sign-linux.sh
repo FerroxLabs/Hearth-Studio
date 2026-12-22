@@ -5,7 +5,7 @@ umask 077
 version=$(node -p 'require(process.argv[1]).version' "$(cd "$(dirname "$0")/.." && pwd)/package.json")
 image="Hearth-Studio-$version-linux-x64.AppImage"
 manifest=SHA256SUMS-linux-x64.txt
-key=40870F41FAFBF85D3878224479CD291197BF2D09
+key=C90576F59F4B171A42B8E748A7B7C89D9F8EDDA0
 test -s "$image" && test ! -L "$image" || exit 1
 test ! -e "$manifest" && test ! -e "$manifest.asc" || exit 1
 stage=$(mktemp -d ./.signature-XXXXXXXX)
