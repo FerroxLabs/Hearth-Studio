@@ -1,60 +1,63 @@
-# Hearth Studio
+<p align="center">
+  <img src="resources/icons/128x128.png" alt="" width="72">
+</p>
 
-**Write the report. Check the numbers. Keep the files.**
+# Hearth Studio · Write the report. Show your work.
 
-Hearth Studio brings a Markdown editor, a spreadsheet and a folder of linked notes into one desktop workspace. Open ordinary files, follow a claim back to its source and decide which changes to save. Core editing and calculations work offline without an account.
+**When someone asks “Where did that number come from?”, you should be able to show them.**
 
-[Try the sample](#try-the-sample) · [Build locally](#build-locally) · [File formats](#file-formats) · [Connect an agent](#connect-an-agent) · [Troubleshooting](#troubleshooting) · [Report a problem](https://github.com/FerroxLabs/Hearth-Studio/issues/new/choose)
+Hearth Studio is a local-first desktop workspace for **writing Markdown, working with Obsidian vaults, analyzing spreadsheets and publishing reports**. Keep a draft, the notes behind it and the data you used in adjacent tabs. Work offline, add an AI provider if you want one, or connect an agent through MCP.
 
-> **Source preview · 2.0 beta**
-> The source is available now. Signed installers are being prepared. When approved, downloads will appear in [Releases](https://github.com/FerroxLabs/Hearth-Studio/releases). Use copies of your files while testing.
+### Why we built it
+
+A spreadsheet changes on Friday. The report you wrote on Thursday still quotes the old total. Somewhere in a folder of meeting notes is the decision that explains why it changed.
+
+We built Hearth so you can check the rows, follow the decision back to the original note and review the corrected paragraph in one place. Your project stays in ordinary files you can open with other tools.
+
+## Downloads
+
+**[Get Hearth Studio releases](https://github.com/FerroxLabs/Hearth-Studio/releases)** · **[Download the example project](https://github.com/FerroxLabs/Hearth-Studio/raw/refs/heads/main/examples/Island-weekend.zip)** · [Download the source](https://github.com/FerroxLabs/Hearth-Studio/archive/refs/heads/main.zip)
+
+> **2.0 source preview.** The source and sample project are available now. Desktop installers are still undergoing signing and verification. Until the first release appears, [build locally](#build-locally) and use copies of your files.
+
+| Platform | Planned download | Availability |
+|---|---|---|
+| macOS · Apple silicon | DMG | Awaiting Apple notarization |
+| Windows · x64 | Installer | Awaiting signing and testing |
+| Linux · x64 | AppImage | Awaiting signed checksums and testing |
+
+[Editor](#editor) · [Data Studio](#data-studio) · [Linked reports](#linked-reports) · [Obsidian vaults](#obsidian-vaults) · [Convert and export](#convert-and-export) · [Ask Hearth](#ask-hearth) · [Agents](#connect-an-agent)
 
 ![A passage plan open in Hearth’s Markdown editor with the route map, heading outline, crew notes and costs in neighboring tabs](docs/screenshots/passage.png)
 
 ## Try the sample
 
-**[Download Island weekend](https://github.com/FerroxLabs/Hearth-Studio/raw/refs/heads/main/examples/Island-weekend.zip)** · [Browse the seven files](resources/Island%20weekend/) · [Follow the full walkthrough](docs/QUICKSTART.md)
+Four people are splitting the cost of an island weekend. The trip plan says **210 per person**. The fuel bill just went up. What needs to change?
 
-Four people are sharing a boat trip. The passage plan says **210 per person**. Is that still right after a change to the fuel bill?
+Choose **Help → Open Sample Project** to create a working copy. Or [download all seven files](https://github.com/FerroxLabs/Hearth-Studio/raw/refs/heads/main/examples/Island-weekend.zip), extract the folder and open it with **File → Open Vault…**. The examples below use this project. You can do the whole exercise offline.
 
-Once Hearth is running, choose **Help → Open Sample Project** for a fresh working copy. If you downloaded the ZIP, extract it and open the folder with **File → Open Folder…**. No model or API key is needed.
+**[Follow the hands-on guide](docs/QUICKSTART.md)** · [Browse the sample files](resources/Island%20weekend/)
 
-### Check the total
+## Editor
 
-Open [Trip costs.csv](resources/Island%20weekend/Trip%20costs.csv). Type `Food` in **Filter rows**, then click **Analyze**. Hearth shows exactly which records contributed to the answer. Groceries cost 108 and drinking water cost 36, for a subtotal of **144**.
+### Draft in prose. Drop into Markdown whenever you need to.
 
-![Two filtered food rows and the local calculation showing 144 from rows four and five](docs/screenshots/filter.png)
+Start in **Write** with headings, lists, tables, images and links. Switch to **Source** to edit the exact Markdown, then **Read** to check the finished document. The same file stays open throughout.
 
-### Chart the whole trip
+- **Keep a reference in sight.** Open a split reference pane beside your draft or compare two open files line by line.
+- **Find the detail you remember.** Search across a folder, use regular expressions in Source, jump to a line or bookmark a passage.
+- **Leave yourself a way back.** Create a checkpoint before a major rewrite. Inspect Version History, use Undo and save a separate copy when you need a branch of the draft.
 
-Clear the filter. Choose **Chart**, group by **Category** and sum **Amount**. Five purchases become four bars because the two food expenses belong together.
+### Accept two edits. Keep the sentence you like.
 
-![The grouped chart shows Charter 480, Fuel 120, Food 144 and Marina 96](docs/screenshots/chart.png)
+Local writing review can flag wordy phrasing without sending text to a model. Choose individual suggestions, compare the original with the proposed result and apply them together. In this example the writer kept the middle sentence. One Undo reverses the accepted changes.
 
-### Link a figure to the report
+![Review changes dialog showing two selected rewrites and an untouched middle sentence](docs/screenshots/writing-review.png)
 
-Open a new Markdown file, save it as `Budget.md` and keep its tab open. In the costs table, open **Ask Hearth → Linked sum**. Choose **Amount**, enter **4** as the divisor, select the report and click **Keep linked**. Review and apply the proposed value.
+<details>
+<summary>Try this writing review</summary>
 
-| Try this in your working copy | Total | Per person |
-|---|---:|---:|
-| Start with the five original purchases | 840 | 210 |
-| Change Diesel from 120 to 180 | 900 | 225 |
-
-Choose **Review update** to inspect the revised figure before it goes into the report. Undo the report change and check that the fuel bill still says 180. [See the step-by-step exercise](docs/QUICKSTART.md#3-keep-the-per-person-figure-in-sync).
-
-### Follow a reference
-
-Open the extracted folder with **File → Open Vault…**. A vault is a folder of linked notes. Open `Crew notes.md` and select **Backlinks**. You can see who takes the first watch, which notes refer to that assignment and where each reference appears.
-
-![Crew notes show Leo on first watch, with four incoming references in the Backlinks panel](docs/screenshots/backlinks.png)
-
-### Keep the edits you want
-
-Here’s a local writing review. The writer selected two suggestions and left the middle sentence alone. Check the target and the proposed wording before choosing **Apply**. One Undo reverses the accepted group.
-
-![Review changes dialog comparing the original departure plan and two selected edits](docs/screenshots/writing-review.png)
-
-To reproduce it, paste this into a new Markdown document, open **Ask Hearth**, choose **Review local suggestions together**, select the first and third changes and choose **Review selected changes**.
+Paste the following into a new Markdown document. Open **Ask Hearth → Review local suggestions together**, select the first and third changes, then choose **Review selected changes**.
 
 ```markdown
 # Departure plan
@@ -66,39 +69,115 @@ The crew made the decision to pack extra water.
 I made the decision to wait at North Pier.
 ```
 
-## What you can do
+</details>
 
-| Workspace | Tasks |
+## Data Studio
+
+### Start with a question. Finish with the rows that answer it.
+
+Open [Trip costs.csv](resources/Island%20weekend/Trip%20costs.csv). Type `Food` in **Filter rows** and click **Analyze**. The answer is **144**. You can see the two records behind it, groceries at 108 and drinking water at 36.
+
+![Hearth filters five purchases to two food rows and shows their local total of 144](docs/screenshots/filter.png)
+
+Clear the filter and switch to **Chart**. Set **Group by** to **Category** and **Sum** to **Amount**. Five purchases turn into four bars.
+
+![Charter 480, Fuel 120, Food 144 and Marina 96 grouped by category](docs/screenshots/chart.png)
+
+For larger projects, use the same tools to work through a full dataset.
+
+| Question | Tool |
 |---|---|
-| Write | Switch between formatted Markdown, source and reading views. Work with headings, lists, links, tables, quotes and images. |
-| Data Studio | Sort and filter, type columns, group rows, build pivots and charts, inspect contributing records and export a filtered view. |
-| Methods and reports | Save an analysis, map changed fields and review new results before updating a report. |
-| Vault | Follow links and backlinks, compare selected notes, inspect conflicting passages and return to the underlying text. |
-| Ask Hearth | Review the selected scope, ask a question, inspect quoted evidence and accept individual proposed changes. A provider is optional. |
-| Recovery | Restore acknowledged drafts after interruption, retry failed saves and save a copy when a destination changes. |
+| Which rows need attention? | Check missing values, duplicate records, inconsistent types and unusual amounts. |
+| What’s typical? | Calculate totals, means, medians and ranges locally. Keep identifiers with leading zeroes as text. |
+| What changed this month? | Group amounts by category and period, compare results and open the records contributing to a pivot cell. |
+| Can I run this again next week? | Save a method, repeat a filter or follow the same record IDs when rows move. Review renamed columns before running again. |
+| What should I send the client? | Export the filtered view or selected records. Preview the included rows and columns first. |
 
-## File formats
+## Linked reports
 
-| Input | How Hearth handles it |
+### Change the fuel bill once. Review the new figure before it goes into print.
+
+Save a Markdown draft as `Budget.md`. With the full costs table open, choose **Ask Hearth → Linked sum**. Select **Amount**, enter **4** as the divisor, choose the draft and click **Keep linked**.
+
+| Working copy | Trip total | Cost per person |
+|---|---:|---:|
+| Five original purchases | 840 | 210 |
+| Diesel changes from 120 to 180 | 900 | 225 |
+
+Choose **Review update** to inspect the proposed replacement. Apply it, then Undo in the report. The report returns to 210 while the corrected fuel bill stays at 180. Hearth tracks the figure inserted with **Keep linked**. It leaves unrelated numbers alone.
+
+You can also insert a table or chart snapshot into a Markdown document. An exported report keeps the approved snapshot, so the recipient can read it without access to your original spreadsheet.
+
+[Walk through the linked budget example](docs/QUICKSTART.md#3-keep-the-per-person-figure-in-sync)
+
+## Obsidian vaults
+
+### Open the vault you already have.
+
+Choose **File → Open Vault…** and select the folder containing your Markdown notes and the hidden `.obsidian` folder. Hearth indexes the notes locally in place. There’s no migration or automatic conversion.
+
+Open `Crew notes.md` in the sample and select **Backlinks**. Leo takes the first watch. Four incoming references show you where the rest of the project mentions the crew.
+
+![Crew notes with incoming references from Home and Passage plan in the Backlinks sidebar](docs/screenshots/backlinks.png)
+
+- Follow `[[wiki links]]`, aliases, heading links and block references. Inspect local images and supported note or section embeds.
+- Find notes by filename, alias, body text, tag or YAML property. Try `tag:sailing` or `property:status=draft`.
+- Use **Studio → Edit Properties…** for simple YAML values. Preview affected links before moving a note with **Move and update**.
+- Open **Connections** to inspect incoming, outgoing and unresolved links. Explore one or two hops in **Note graph** or move between folders in **Whole vault**.
+- Compare up to twelve selected sources. Give notes roles, inspect disagreements and jump back to the exact passage before deciding which version to trust.
+
+<details>
+<summary>See the sample note graph and compatibility details</summary>
+
+![Connections shows incoming links to Crew notes from Home and Passage plan](docs/screenshots/graph.png)
+
+Hearth reads supported Markdown relationships. It does not run Obsidian plugins, synchronize your vault or reproduce every plugin-specific view. Hidden folders, private and trash directories, symlinks and unsupported files are excluded from the index. Use **Refresh Vault** after changing files elsewhere. Start with a backup before reviewing moves.
+
+</details>
+
+## Convert and export
+
+### Bring in a Word brief. Leave with editable Markdown, a PDF or a new Word file.
+
+Choose **File → Import…** for a document or spreadsheet. Inspect the preview and conversion warnings before creating a draft. Save the draft under a new name. Your original stays available for comparison.
+
+![Hearth previews Trip.docx as a new Trip.md draft, preserving the Schedule heading and leaving the original protected](docs/screenshots/convert.png)
+
+### File formats
+
+| Start with | What you can do |
 |---|---|
-| Markdown, plain text and supported source files | Edit local text. Check the current tab and its path before saving. |
-| CSV and TSV | Work with rows and columns or inspect the source. Keep identifiers with leading zeroes as text. |
-| DOCX and HTML | Convert supported structures into a new Markdown draft. Inspect layout and changes before saving. |
-| PDF | Extract an available text layer. Scans require OCR elsewhere. |
-| XLSX and ODS | Preview a worksheet and range, then bring values into a draft. Macros do not run. |
-| JSON and JSONL | Preview records and exclusions before creating a table. |
-| SQLite and Parquet | Select columns and a bounded window of records. The source remains separate from the resulting draft. |
-| PostgreSQL and MySQL | Use a dedicated read-only account and a verified TLS connection. Preview a table and review the imported rows. |
+| Markdown, text and supported source files | Edit in place, compare revisions, duplicate or save a copy. |
+| Word DOCX or HTML | Convert supported headings, lists, tables, links and emphasis into Markdown. |
+| PDF | Extract the existing text layer. Scanned pages need OCR elsewhere. |
+| Excel XLSX or OpenDocument ODS | Choose a worksheet and range, then create a table of values. Macros do not run. |
+| CSV or TSV | Edit rows, inspect the delimited source, analyze and chart. |
+| JSON or JSONL | Preview records and exclusions before creating a table. |
+| SQLite or Parquet | Select columns and a bounded range without editing the database or dataset. |
+| PostgreSQL or MySQL | Use **File → Import from database…** with a read-only account and verified TLS. |
+| Google Docs or Sheets | Import a reviewed snapshot in a configured build. The public source ships without Google credentials. |
 
-Export options include Markdown, delimited text, values-only spreadsheets, charts, standalone HTML, PDF and DOCX. Conversion can lose layout, formulas or unsupported objects. Keep originals and check exported files before relying on them.
+**For documents**, choose **File → Export…** for standalone HTML, PDF or DOCX. Check the preview and decide which local images to include.
 
-## Privacy and AI
+**For data**, open **Export data…** and choose the whole table, the current view or selected rows. Save CSV, TSV or a values-only Excel workbook. Export charts as PNG or SVG, or insert a snapshot into a report.
 
-The editor and core calculations work locally. To use a model, configure a compatible provider in AI Settings. Inspect each request’s scope. A cloud provider can receive the approved text, questions or table data and can charge for processing. Check generated answers against the cited source.
+Complex layouts, formulas, tracked changes and unsupported objects can change during conversion. Reopen important exports in a second reader before sharing them.
 
-Local recovery and retained work use the operating system’s credential protection when available. Keep independent backups. If the credential store is unavailable, resolve the warning before relying on recovery.
+## Ask Hearth
 
-The public build does not include the development team's Google configuration. Google services require separate configuration and consent.
+### Ask a follow-up without losing the source.
+
+Highlight a passage or choose a table scope. Ask for a summary, turn commitments into an editable task list, compare notes or review a proposed rewrite. Follow a quotation back to the source and check whether an older answer still applies after an edit.
+
+Try asking **“Which commitments have a named owner but no deadline?”** or **“Where do these two notes disagree about the launch date?”** Check the cited wording before treating an answer as fact.
+
+For longer work, open **Whole book** to arrange chapters and inspect passages. You can also retain selected answers locally and confirm project terminology or writing preferences for later use.
+
+### Privacy and recovery
+
+Local editing, search, calculation and supported writing checks work offline. For model-assisted requests, configure a provider in **AI Settings**. Review the text, rows and question before sending. Providers can retain submitted information and charge for requests.
+
+Hearth uses operating-system credential protection for retained work and recovery when available. Check recovery warnings before closing a draft, and keep independent backups.
 
 ## Connect an agent
 
@@ -118,16 +197,9 @@ Try this with a read-only grant to the sample folder.
 
 [Set up Codex or another MCP client, create a chart and troubleshoot pairing](docs/CONNECT-AN-AGENT.md)
 
-## Distribution channels
-
-| Channel | Intended audience | Availability |
-|---|---|---|
-| [Beta](https://github.com/FerroxLabs/Hearth-Studio/releases) | Testers using disposable projects | Planned prereleases marked **Pre-release** |
-| [Stable](https://github.com/FerroxLabs/Hearth-Studio/releases/latest) | General use | Pending qualification |
-
-Planned targets are macOS arm64, Windows x64 and Linux x64. The Mac Studio bridge is platform-specific. A GitHub source archive contains code, not a desktop installer.
-
 ## App updates
+
+[Beta releases](https://github.com/FerroxLabs/Hearth-Studio/releases) carry the Pre-release label. The [latest stable release](https://github.com/FerroxLabs/Hearth-Studio/releases/latest) will appear after qualification.
 
 In an update-enabled desktop release, choose **Help → Check for Updates**. Enable **Automatically Download Updates** to check at startup and every six hours while Hearth is open. Background checks are off by default. Checks contact GitHub and do not send your documents. You can postpone restarting. The normal draft-recovery checks run before installation.
 
