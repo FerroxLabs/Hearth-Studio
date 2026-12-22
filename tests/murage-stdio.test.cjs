@@ -26,7 +26,7 @@ test('public discovery responds before approval, never forwards or queues an ear
   s.initialize()
   s.challenge()
   await new Promise(r=>setImmediate(r))
-  assert.equal(s.client[0].result.serverInfo.version,'0.1.59')
+  assert.equal(s.client[0].result.serverInfo.version,require('../package.json').version)
   s.send(undefined,'notifications/initialized')
   s.send(2,'tools/list')
   assert.deepEqual(s.client[1].result.tools,tools)
@@ -173,7 +173,7 @@ test('dismissing a real prompt subprocess does not terminate the serving bridge'
       if(frame.type==='pair')queueMicrotask(()=>emit({type:'challenge',code:'000000'}))
       if(frame.method==='initialize')queueMicrotask(()=>emit({jsonrpc:'2.0',id:frame.id,result:{
         protocolVersion:frame.params.protocolVersion,
-        serverInfo:{name:'Hearth Studio',version:'0.1.59'},capabilities:{tools:{}}
+        serverInfo:{name:'Hearth Studio',version:require(process.argv[2]).version},capabilities:{tools:{}}
       }}))
       done()
     }})
@@ -193,7 +193,7 @@ test('dismissing a real prompt subprocess does not terminate the serving bridge'
     })
     socket.emit('connect')
   `
-  const bridge=spawn(process.execPath,['-e',script,require.resolve('../scripts/murage-stdio.cjs')],{
+  const bridge=spawn(process.execPath,['-e',script,require.resolve('../scripts/murage-stdio.cjs'),require.resolve('../package.json')],{
     stdio:['pipe','pipe','pipe','ipc'],
   })
   const events=[],responses=[]

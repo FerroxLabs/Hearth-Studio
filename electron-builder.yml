@@ -10,6 +10,7 @@ files:
   - electron/shortcuts.json
   - electron/mcp-contract.json
   - resources/licenses/**
+  - resources/release-key.asc
   - resources/icons/**/*
   - resources/Island weekend/**/*
   - package.json
