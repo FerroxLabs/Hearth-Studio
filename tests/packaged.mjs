@@ -32,6 +32,9 @@ try{
         if(db.prepare("SELECT name FROM sqlite_master WHERE name='workspace_session'").get()){
           index=db.prepare('SELECT payload FROM workspace_session WHERE id = 1').get()?.payload
         }
+      }catch(error){
+        // Initial table creation can briefly lock this separate read-only observer.
+        if(error.code!=='ERR_SQLITE_ERROR' || error.errcode!==5)throw error
       }finally{db.close()}
     }
     if(index){

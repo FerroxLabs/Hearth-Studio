@@ -14,9 +14,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   sign:
-    if: github.ref == 'refs/heads/main' && github.repository == 'FerroxLabs/Hearth-Studio'
+    if: inputs.platform != 'windows' && github.ref == 'refs/heads/main' && github.repository == 'FerroxLabs/Hearth-Studio'
     environment: hearth-release
-    runs-on: ${{ inputs.platform == 'macos' && 'macos-15' || inputs.platform == 'windows' && 'windows-2025' || 'ubuntu-24.04' }}
+    runs-on: ${{ inputs.platform == 'macos' && 'macos-15' || 'ubuntu-24.04' }}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -59,22 +59,6 @@ jobs:
           xcrun stapler staple ./*.dmg
           xcrun stapler validate ./*.dmg
           codesign --verify --strict ./*.dmg
-      - name: Sign and verify Windows x64
-        if: runner.os == 'Windows'
-        shell: pwsh
-        env:
-          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
-          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
-          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
-        run: |
-          if (!$env:AZURE_CLIENT_ID -or !$env:AZURE_CLIENT_SECRET -or !$env:AZURE_TENANT_ID) { throw 'Missing signing configuration' }
-          npx --no-install electron-builder --config release.config.cjs --win --x64 --publish never
-          if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
-          $version = (Get-Content package.json | ConvertFrom-Json).version
-          foreach ($file in @("win-unpacked/Hearth Studio.exe","Hearth-Studio-$version-win-x64.exe")) {
-            $sig = Get-AuthenticodeSignature -LiteralPath "release-signed/$version/$file"
-            if ($sig.Status -ne 'Valid' -or !$sig.TimeStamperCertificate -or $sig.SignerCertificate.GetNameInfo('SimpleName',$false) -ne 'Ferrox Labs, LLC') { throw 'Unverified Windows artifact' }
-          }
       - name: Build Linux x64 AppImage
         if: runner.os == 'Linux'
         run: npx --no-install electron-builder --config release.config.cjs --linux --x64 --publish never
@@ -96,6 +80,46 @@ jobs:
           sh "$GITHUB_WORKSPACE/scripts/sign-linux.sh"
           gpg --dearmor < "$GITHUB_WORKSPACE/resources/release-key.asc" > "$RUNNER_TEMP/release.gpg"
           gpgv --keyring "$RUNNER_TEMP/release.gpg" SHA256SUMS-linux-x64.txt.asc SHA256SUMS-linux-x64.txt
+      - name: Verify updater metadata and attach to draft only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/stage-release.cjs
+
+  windows:
+    if: inputs.platform == 'windows' && github.ref == 'refs/heads/main' && github.repository == 'FerroxLabs/Hearth-Studio'
+    runs-on: windows-2025
+    environment: hearth-release
+    permissions:
+      contents: write
+      id-token: write
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - name: Authenticate only the protected Windows signing job
+        uses: azure/login@eec3c95657c1536435858eda1f3ff5437fee8474
+        with:
+          client-id: ${{ vars.HEARTH_AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.HEARTH_AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
+      - name: Sign and verify Windows x64
+        shell: pwsh
+        run: |
+          npx --no-install electron-builder --config release.config.cjs --win --x64 --publish never
+          if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
+          $version = (Get-Content package.json | ConvertFrom-Json).version
+          foreach ($file in @("win-unpacked/Hearth Studio.exe","Hearth-Studio-$version-win-x64.exe")) {
+            $sig = Get-AuthenticodeSignature -LiteralPath "release-signed/$version/$file"
+            if ($sig.Status -ne 'Valid' -or !$sig.TimeStamperCertificate -or $sig.SignerCertificate.GetNameInfo('SimpleName',$false) -ne 'Ferrox Labs, LLC') { throw 'Unverified Windows artifact' }
+          }
       - name: Verify updater metadata and attach to draft only
         env:
           GH_TOKEN: ${{ github.token }}

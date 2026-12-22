@@ -43,10 +43,10 @@ Build the AppImage. Run `sh /absolute/path/to/scripts/sign-linux.sh` from the ou
 | Target | Environment secret names |
 |---|---|
 | macOS | `MAC_CERT_P12_BASE64`, `MAC_CERT_PASSWORD`, `APPLE_API_KEY_P8_BASE64`, `APPLE_API_KEY_ID`, `APPLE_API_ISSUER_ID` |
-| Windows | `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET` |
+| Windows | No password. The protected environment holds the variables `HEARTH_AZURE_TENANT_ID` and `HEARTH_AZURE_CLIENT_ID`. |
 | Linux | `RELEASE_GPG_PRIVATE_KEY`, `RELEASE_GPG_PASSPHRASE` if required |
 
-The Mac runner needs the approved Developer ID Application certificate and an App Store Connect API key authorized for notarization. The Windows signing application needs access to the configured Microsoft Artifact Signing certificate profile. The Linux signing key must match the public fingerprint `40870F41FAFBF85D3878224479CD291197BF2D09`.
+The Mac runner needs the approved Developer ID Application certificate and an App Store Connect API key authorized for notarization. The Windows job uses a dedicated Microsoft Entra identity federated to the immutable GitHub repository subject and the hearth-release environment. Its only signing role belongs on the configured Microsoft Artifact Signing certificate profile. Keep the environment restricted to main and require owner review. The Linux signing key must match the public fingerprint `40870F41FAFBF85D3878224479CD291197BF2D09`.
 
 Create the matching draft before dispatch. Use a prerelease draft for a beta tag and a normal draft for stable. Keep main fixed until all approved platforms have been staged from the same commit. Run each platform separately. Verify the draft asset list and checksums against the approved commit after each job. The workflow refuses to replace an existing asset. If a job stops partway through, inspect the draft before removing any incomplete artifacts.
 
