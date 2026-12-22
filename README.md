@@ -16,13 +16,34 @@ We built Hearth so you can check the rows, follow the decision back to the origi
 
 **[Get Hearth Studio releases](https://github.com/FerroxLabs/Hearth-Studio/releases)** · **[Download the example project](https://github.com/FerroxLabs/Hearth-Studio/raw/refs/heads/main/examples/Island-weekend.zip)** · [Download the source](https://github.com/FerroxLabs/Hearth-Studio/archive/refs/heads/main.zip)
 
-> **2.0 source preview.** The source and sample project are available now. Desktop installers are still undergoing signing and verification. Until the first release appears, [build locally](#build-locally) and use copies of your files.
+> **2.0 source preview.** The source and sample project are available now. The beta builds are signed and held for installation and update testing. Until the first release appears, [build locally](#build-locally) and use copies of your files.
 
-| Platform | Planned download | Availability |
+| Platform | Planned download | Beta verification |
 |---|---|---|
-| macOS · Apple silicon | DMG | Awaiting Apple notarization |
-| Windows · x64 | Installer | Awaiting signing and testing |
-| Linux · x64 | AppImage | Awaiting signed checksums and testing |
+| macOS · Apple silicon | DMG | Developer ID signed and Apple notarized |
+| Windows · x64 | Installer | Installer and app signed with Microsoft Artifact Signing |
+| Linux · x64 | AppImage | GPG-signed SHA-256 manifest verified |
+
+<details>
+<summary>How to verify the Linux AppImage after publication</summary>
+
+Download the AppImage, `SHA256SUMS-linux-x64.txt` and `SHA256SUMS-linux-x64.txt.asc` from the same release. Save the [Hearth release public key](resources/release-key.asc) as `release-key.asc`. Check the fingerprint against a trusted copy before using it.
+
+```sh
+gpg --show-keys --fingerprint release-key.asc
+```
+
+Expected fingerprint **C905 76F5 9F4B 171A 42B8 E748 A7B7 C89D 9F8E DDA0**.
+
+In a fresh directory with those four files, run the following commands. Stop if any check fails.
+
+```sh
+gpg --dearmor --output hearth-release.gpg release-key.asc &&
+gpgv --keyring "$PWD/hearth-release.gpg" SHA256SUMS-linux-x64.txt.asc SHA256SUMS-linux-x64.txt &&
+sha256sum --check SHA256SUMS-linux-x64.txt
+```
+
+</details>
 
 [Editor](#editor) · [Data Studio](#data-studio) · [Linked reports](#linked-reports) · [Obsidian vaults](#obsidian-vaults) · [Convert and export](#convert-and-export) · [Ask Hearth](#ask-hearth) · [Agents](#connect-an-agent)
 
