@@ -1,0 +1,15 @@
+{
+  "new":"CmdOrCtrl+N", "open":"CmdOrCtrl+O", "open-folder":"CmdOrCtrl+Shift+O", "open-vault":"CmdOrCtrl+Alt+O",
+  "save":"CmdOrCtrl+S", "save-as":"CmdOrCtrl+Shift+S", "save-all":"CmdOrCtrl+Alt+S", "save-copy":"CmdOrCtrl+Shift+Alt+S",
+  "export":"CmdOrCtrl+Shift+E", "print":"CmdOrCtrl+P", "close":"CmdOrCtrl+W", "reopen":"CmdOrCtrl+Shift+T",
+  "undo":"CmdOrCtrl+Z", "redo":["Cmd+Shift+Z","Ctrl+Y"], "cut":"CmdOrCtrl+X", "copy":"CmdOrCtrl+C", "paste":"CmdOrCtrl+V",
+  "pasteAndMatchStyle":"CmdOrCtrl+Shift+V", "selectAll":"CmdOrCtrl+A",
+  "find":"CmdOrCtrl+F", "replace":"CmdOrCtrl+Shift+F", "folder-search":"CmdOrCtrl+Alt+F", "go-to-line":"CmdOrCtrl+G",
+  "toggle-navigation":"CmdOrCtrl+Alt+B", "toggle-copilot":"CmdOrCtrl+Alt+J", "connections":"CmdOrCtrl+Shift+L",
+  "focus":"CmdOrCtrl+Shift+Enter", "write":"CmdOrCtrl+1", "source":"CmdOrCtrl+2", "read":"CmdOrCtrl+3",
+  "bold":"CmdOrCtrl+B", "italic":"CmdOrCtrl+I", "strike":"CmdOrCtrl+Shift+X", "link":"CmdOrCtrl+Alt+K",
+  "palette":"CmdOrCtrl+K", "back":["Cmd+[","Alt+Left"], "forward":["Cmd+]","Alt+Right"],
+  "next-tab":"Ctrl+Tab", "previous-tab":"Ctrl+Shift+Tab", "shortcuts":"F1",
+  "toggleBookmark":"CmdOrCtrl+F2", "nextBookmark":"F2", "previousBookmark":"Shift+F2",
+  "zoomIn":"CmdOrCtrl+Plus", "zoomOut":"CmdOrCtrl+-", "resetZoom":"CmdOrCtrl+0"
+}

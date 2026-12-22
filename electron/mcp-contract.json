@@ -1,0 +1,141 @@
+{
+  "protocols": [
+    "2024-11-05",
+    "2025-03-26",
+    "2025-06-18",
+    "2025-11-25"
+  ],
+  "tools": [
+    {
+      "name": "list_shared_documents",
+      "description": "List the documents this client may access.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "read_range",
+      "description": "Read an explicitly shared range and its revision.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "grantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "grantId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_revision",
+      "description": "Get the revision of a shared range.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "grantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "grantId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_draft",
+      "description": "Request a new unsaved draft.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "grantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 100000
+          },
+          "operationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "grantId",
+          "name",
+          "text",
+          "operationId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "propose_edit",
+      "description": "Submit an edit for user review.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "grantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "expected": {
+            "type": "string",
+            "maxLength": 100000
+          },
+          "replacement": {
+            "type": "string",
+            "maxLength": 100000
+          },
+          "operationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "grantId",
+          "revision",
+          "start",
+          "end",
+          "expected",
+          "replacement",
+          "operationId"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "serverVersionSource": "installed package",
+  "editReceipt": "queued, declined, expired or failed. Applied is a separate local decision."
+}

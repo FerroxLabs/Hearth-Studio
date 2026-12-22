@@ -95,3 +95,9 @@ npm start
 ## License
 
 Hearth Studio’s own code is provided under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) and the [earlier MIT notice](LICENSE-MIT). Third-party components retain their original terms.
+
+## App updates
+
+In an update-enabled desktop release, choose **Help → Check for Updates**. Enable **Automatically Download Updates** to check at startup and every six hours while Hearth is open. Background checks are off by default. Checks contact GitHub and do not send your documents. You can postpone restarting. The normal draft-recovery checks run before installation.
+
+Stable builds stay on stable releases. Beta builds can advance to a newer beta or stable release. Older preview builds without an updater need a one-time manual install of the first signed release. See the [release and verification guide](docs/RELEASING.md).

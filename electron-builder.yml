@@ -1,0 +1,34 @@
+appId: com.foundry.hearthstudio
+publish: null
+productName: Hearth Studio
+directories:
+  output: release-2.0.0-beta.1
+files:
+  - dist/**/*
+  - electron/**/*.cjs
+  - electron/commands.json
+  - electron/shortcuts.json
+  - electron/mcp-contract.json
+  - resources/licenses/**
+  - resources/icons/**/*
+  - resources/Island weekend/**/*
+  - package.json
+  - LICENSE
+  - LICENSE-MIT
+  - NOTICE
+mac:
+  extraResources:
+    - from: mcp-runtime
+      to: mcp-runtime
+  category: public.app-category.productivity
+  icon: resources/icons/icon.icns
+  identity: null
+win:
+  icon: resources/icons/icon.ico
+linux:
+  icon: resources/icons
+  category: Office
+fileAssociations:
+  - ext: [md, markdown, txt, csv, tsv, json, js, ts, py, log, html, css]
+    name: Hearth document
+    role: Editor

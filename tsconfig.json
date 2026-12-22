@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "ESNext", "moduleResolution": "bundler",
+    "strict": true, "isolatedModules": true, "skipLibCheck": true,
+    "types": ["vite/client", "svelte"], "allowJs": true, "resolveJsonModule": true,
+    "noEmit": true, "verbatimModuleSyntax": true
+  },
+  "include": ["src/**/*.svelte", "src/**/*.ts"]
+}
