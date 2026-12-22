@@ -40,6 +40,14 @@ try{
     if(index){
       assert.ok(index.startsWith('H1:') && !index.includes('Native.md'))
       await fs.mkdir(path.join(root,'reader'),{recursive:true})
+      if(process.platform==='win32'){
+        const state=await fs.readFile(path.join(root,'Local State'),'utf8').catch(error=>{
+          if(error.code!=='ENOENT')throw error
+          return null
+        })
+        if(!state || !JSON.parse(state).os_crypt?.encrypted_key){await delay(75);continue}
+        await fs.writeFile(path.join(root,'reader','Local State'),state)
+      }
       session=JSON.parse(execFileSync(electronPath,['tests/profile-reader.cjs',root,'packaged'],{timeout:12000,killSignal:'SIGKILL',encoding:'utf8'}))
       if(session.docs.some(f=>f.name==='Native.md'&&f.id===session.activeId))break
     }

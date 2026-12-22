@@ -16,16 +16,18 @@ We built Hearth so you can check the rows, follow the decision back to the origi
 
 **[Get Hearth Studio releases](https://github.com/FerroxLabs/Hearth-Studio/releases)** · **[Download the example project](https://github.com/FerroxLabs/Hearth-Studio/raw/refs/heads/main/examples/Island-weekend.zip)** · [Download the source](https://github.com/FerroxLabs/Hearth-Studio/archive/refs/heads/main.zip)
 
-> **2.0 source preview.** The source and sample project are available now. The beta builds are signed and held for installation and update testing. Until the first release appears, [build locally](#build-locally) and use copies of your files.
+**[Hearth Studio 2.0 Beta 1](https://github.com/FerroxLabs/Hearth-Studio/releases/tag/v2.0.0-beta.1)** is available for testing. Back up your work and use copies of your projects. This is the first public beta.
 
-| Platform | Planned download | Beta verification |
+| Platform | Download | Verification |
 |---|---|---|
-| macOS · Apple silicon | DMG | Developer ID signed and Apple notarized |
-| Windows · x64 | Installer | Installer and app signed with Microsoft Artifact Signing |
-| Linux · x64 | AppImage | GPG-signed SHA-256 manifest verified |
+| macOS · Apple silicon | [DMG](https://github.com/FerroxLabs/Hearth-Studio/releases/download/v2.0.0-beta.1/Hearth-Studio-2.0.0-beta.1-mac-arm64.dmg) | Developer ID signed and Apple notarized |
+| Windows · x64 | [Installer](https://github.com/FerroxLabs/Hearth-Studio/releases/download/v2.0.0-beta.1/Hearth-Studio-2.0.0-beta.1-win-x64.exe) | Installer and app signed with Microsoft Artifact Signing |
+| Linux · x64 | [AppImage](https://github.com/FerroxLabs/Hearth-Studio/releases/download/v2.0.0-beta.1/Hearth-Studio-2.0.0-beta.1-linux-x64.AppImage) | GPG-signed SHA-256 manifest verified |
+
+On macOS, open the DMG and drag Hearth Studio to Applications. On Windows, run the installer and check the publisher is Ferrox Labs, LLC. On Linux, verify the download below, mark it executable and run it on a desktop with FUSE 2 and an unlocked credential store.
 
 <details>
-<summary>How to verify the Linux AppImage after publication</summary>
+<summary>How to verify the Linux AppImage</summary>
 
 Download the AppImage, `SHA256SUMS-linux-x64.txt` and `SHA256SUMS-linux-x64.txt.asc` from the same release. Save the [Hearth release public key](resources/release-key.asc) as `release-key.asc`. Check the fingerprint against a trusted copy before using it.
 
