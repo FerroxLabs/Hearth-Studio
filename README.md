@@ -1,8 +1,6 @@
-<p align="center">
-  <img src="resources/icons/128x128.png" alt="" width="72">
-</p>
+![Hearth Studio — Write the report. Show your work. Illustrated coastal chart surrounding the Hearth workspace.](docs/screenshots/hearth-studio-hero.png)
 
-# Hearth Studio · Write the report. Show your work.
+# Hearth Studio
 
 **When someone asks “Where did that number come from?”, you should be able to show them.**
 
@@ -28,8 +26,6 @@ We built Hearth so you can check the rows, follow the decision back to the origi
 
 [Editor](#editor) · [Data Studio](#data-studio) · [Linked reports](#linked-reports) · [Obsidian vaults](#obsidian-vaults) · [Convert and export](#convert-and-export) · [Ask Hearth](#ask-hearth) · [Agents](#connect-an-agent)
 
-![A passage plan open in Hearth’s Markdown editor with the route map, heading outline, crew notes and costs in neighboring tabs](docs/screenshots/passage.png)
-
 ## Try the sample
 
 Four people are splitting the cost of an island weekend. The trip plan says **210 per person**. The fuel bill just went up. What needs to change?
@@ -41,6 +37,8 @@ Choose **Help → Open Sample Project** to create a working copy. Or [download a
 ## Editor
 
 ### Draft in prose. Drop into Markdown whenever you need to.
+
+![A passage plan open in Hearth’s Markdown editor with the route map, heading outline, crew notes and costs in neighboring tabs](docs/screenshots/passage.png)
 
 Start in **Write** with headings, lists, tables, images and links. Switch to **Source** to edit the exact Markdown, then **Read** to check the finished document. The same file stays open throughout.
 
