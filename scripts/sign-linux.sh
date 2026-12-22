@@ -11,7 +11,11 @@ test ! -e "$manifest" && test ! -e "$manifest.asc" || exit 1
 stage=$(mktemp -d ./.signature-XXXXXXXX)
 trap 'rm -rf "$stage"' EXIT
 sha256sum "$image" > "$stage/$manifest"
-gpg --local-user "$key" --armor --output "$stage/$manifest.asc" --detach-sign "$stage/$manifest"
+if test "${RELEASE_GPG_PASSPHRASE+x}" = x; then
+  printf '%s\n' "$RELEASE_GPG_PASSPHRASE" | gpg --batch --pinentry-mode loopback --passphrase-fd 0 --local-user "$key" --armor --output "$stage/$manifest.asc" --detach-sign "$stage/$manifest"
+else
+  gpg --local-user "$key" --armor --output "$stage/$manifest.asc" --detach-sign "$stage/$manifest"
+fi
 gpg --verify "$stage/$manifest.asc" "$stage/$manifest"
 sha256sum -c "$stage/$manifest"
 mv "$stage/$manifest" "$stage/$manifest.asc" .

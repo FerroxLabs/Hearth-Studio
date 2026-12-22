@@ -35,3 +35,19 @@ Build the AppImage. Run `sh /absolute/path/to/scripts/sign-linux.sh` from the ou
 2. From a separate test account, install the previous signed build. Exercise offline startup, a failed check, opt-in and opt-out, postponement, an unsaved draft, a cancelled close, update, relaunch and recovery. Confirm that stable builds do not take beta updates.
 3. Test damaged metadata, refusal of an invalid signature, loss of connectivity and a supported manual rollback on disposable copies. Confirm the previous package remains available. Test the full update path on each target before promising support.
 4. Review the issue tracker for unresolved data loss or disclosure. Stop on a failed gate. Obtain explicit approval before making a release visible.
+
+## Maintainer signing workflow
+
+[Sign and stage draft](https://github.com/FerroxLabs/Hearth-Studio/actions/workflows/sign-draft.yml) runs only by manual dispatch on the main branch. It never creates or publishes a release. Review the source and package lock first. Configure the **hearth-release** environment with required reviewers and restrict it to the protected main branch. Use the organization's approved credential management process. Never put credentials in a GitHub issue, repository file or chat.
+
+| Target | Environment secret names |
+|---|---|
+| macOS | `MAC_CERT_P12_BASE64`, `MAC_CERT_PASSWORD`, `APPLE_API_KEY_P8_BASE64`, `APPLE_API_KEY_ID`, `APPLE_API_ISSUER_ID` |
+| Windows | `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET` |
+| Linux | `RELEASE_GPG_PRIVATE_KEY`, `RELEASE_GPG_PASSPHRASE` if required |
+
+The Mac runner needs the approved Developer ID Application certificate and an App Store Connect API key authorized for notarization. The Windows signing application needs access to the configured Microsoft Artifact Signing certificate profile. The Linux signing key must match the public fingerprint `40870F41FAFBF85D3878224479CD291197BF2D09`.
+
+Create the matching draft before dispatch. Use a prerelease draft for a beta tag and a normal draft for stable. Keep main fixed until all approved platforms have been staged from the same commit. Run each platform separately. Verify the draft asset list and checksums against the approved commit after each job. The workflow refuses to replace an existing asset. If a job stops partway through, inspect the draft before removing any incomplete artifacts.
+
+The Mac updater uses the notarized application ZIP. The workflow notarizes and staples the DMG separately and removes its pre-staple entry from the updater metadata. The final DMG is for manual installation. The only automatic step after signing is attaching verified outputs to the existing draft. The owner makes the publication decision after reviewing the upgrade and rollback evidence.

@@ -1,0 +1,50 @@
+const test=require('node:test')
+const assert=require('node:assert/strict')
+const fs=require('node:fs')
+const path=require('node:path')
+const {createHash}=require('node:crypto')
+const {filesFor}=require('../scripts/stage-release.cjs')
+const {version}=require('../package.json')
+const {channel}=require('../electron/updates.cjs')
+const track=channel(version)
+function fixture(t,platform,suffix,extension) {
+  fs.mkdirSync('test-results',{recursive:true})
+  const dir=fs.mkdtempSync(path.resolve('test-results/stage-'))
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}))
+  const name='Hearth-Studio-'+version+'-'+platform+'.'+extension
+  const metadata=path.join(dir,track+suffix+'.yml')
+  function write(file,data='synthetic'){fs.writeFileSync(path.join(dir,file),data)}
+  const sha512=createHash('sha512').update('synthetic').digest('base64')
+  write(name)
+  fs.writeFileSync(metadata,JSON.stringify({version,files:[{url:name,sha512,size:9}],path:name,sha512}))
+  return {dir,name,metadata,write}
+}
+test('Windows expects exact installer bytes and blockmap',t=>{
+  const {dir,name,write}=fixture(t,'win-x64','','exe')
+  assert.throws(()=>filesFor('win32',dir))
+  write(name+'.blockmap')
+  assert.deepEqual(filesFor('win32',dir),[name,name+'.blockmap',track+'.yml'])
+  write(name,'corrupted')
+  assert.throws(()=>filesFor('win32',dir))
+})
+test('Mac keeps the stapled DMG separate from the updater ZIP',t=>{
+  const {dir,name,write,metadata}=fixture(t,'mac-arm64','-mac','zip')
+  const dmg=name.replace('.zip','.dmg')
+  const info=JSON.parse(fs.readFileSync(metadata))
+  info.files.push({url:dmg,sha512:'old',size:3})
+  fs.writeFileSync(metadata,JSON.stringify(info))
+  write(dmg)
+  write(name+'.blockmap')
+  assert.deepEqual(filesFor('darwin',dir,true),[name,dmg,name+'.blockmap',track+'-mac.yml'])
+  assert.ok(!fs.readFileSync(metadata,'utf8').includes(dmg))
+})
+test('Linux refuses missing signature or a mismatched manifest',t=>{
+  const {dir,name,write}=fixture(t,'linux-x64','-linux','AppImage')
+  const manifest='SHA256SUMS-linux-x64.txt'
+  write(manifest,createHash('sha256').update('synthetic').digest('hex')+'  '+name+'\n')
+  assert.throws(()=>filesFor('linux',dir))
+  write(manifest+'.asc')
+  assert.equal(filesFor('linux',dir).length,4)
+  write(manifest,'wrong')
+  assert.throws(()=>filesFor('linux',dir))
+})
